@@ -38,7 +38,7 @@ public class KeyboardHandlerHelper {
                 if (radialMenuKeyDown) {
                     if (RadialMenuScreen.active) {
                         if (Config.GENERAL.releaseToSelect.get()) {
-                            RadialMenuScreen.INSTANCE.mouseClicked(new MouseButtonEvent(mc.mouseHandler.xpos(), mc.mouseHandler.ypos(), new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0)), false);
+                            RadialMenuScreen.INSTANCE.mouseClicked(new MouseButtonEvent(mc.mouseHandler.getScaledXPos(mc.getWindow()), mc.mouseHandler.getScaledYPos(mc.getWindow()), new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0)), false);
                         }
                         RadialMenuScreen.deactivate();
                     } else {
@@ -59,7 +59,7 @@ public class KeyboardHandlerHelper {
                         }
                     } else {
                         if (Config.GENERAL.releaseToSelect.get()) {
-                            RadialMenuScreen.INSTANCE.mouseClicked(new MouseButtonEvent(mc.mouseHandler.xpos(), mc.mouseHandler.ypos(), new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0)), false);
+                            RadialMenuScreen.INSTANCE.mouseClicked(new MouseButtonEvent(mc.mouseHandler.getScaledXPos(mc.getWindow()), mc.mouseHandler.getScaledYPos(mc.getWindow()), new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0)), false);
                         }
                         RadialMenuScreen.deactivate();
                     }

@@ -10,10 +10,10 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
+import net.neoforged.neoforge.client.event.RenderHudLayerEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 import net.neoforged.neoforge.common.NeoForge;
 
 import java.util.Set;
@@ -33,21 +33,21 @@ public class ClientHandler {
     }
 
     private static final Set<Identifier> BOTTOM_HUD_LAYERS = Set.of(
-            VanillaGuiLayers.HOTBAR,
-            VanillaGuiLayers.CONTEXTUAL_INFO_BAR_BACKGROUND,
-            VanillaGuiLayers.CONTEXTUAL_INFO_BAR,
-            VanillaGuiLayers.EXPERIENCE_LEVEL,
-            VanillaGuiLayers.PLAYER_HEALTH,
-            VanillaGuiLayers.ARMOR_LEVEL,
-            VanillaGuiLayers.FOOD_LEVEL,
-            VanillaGuiLayers.VEHICLE_HEALTH,
-            VanillaGuiLayers.AIR_LEVEL,
-            VanillaGuiLayers.SELECTED_ITEM_NAME,
-            VanillaGuiLayers.SPECTATOR_TOOLTIP
+            VanillaHudLayers.HOTBAR,
+            VanillaHudLayers.CONTEXTUAL_INFO_BAR_BACKGROUND,
+            VanillaHudLayers.CONTEXTUAL_INFO_BAR,
+            VanillaHudLayers.EXPERIENCE_LEVEL,
+            VanillaHudLayers.PLAYER_HEALTH,
+            VanillaHudLayers.ARMOR_LEVEL,
+            VanillaHudLayers.FOOD_LEVEL,
+            VanillaHudLayers.VEHICLE_HEALTH,
+            VanillaHudLayers.AIR_LEVEL,
+            VanillaHudLayers.SELECTED_ITEM_NAME,
+            VanillaHudLayers.SPECTATOR_TOOLTIP
     );
 
-    private static void hideHudLayers(RenderGuiLayerEvent.Pre event) {
-        if (RadialMenuScreen.active && event.getName().equals(VanillaGuiLayers.CROSSHAIR)) {
+    private static void hideHudLayers(RenderHudLayerEvent.Pre event) {
+        if (RadialMenuScreen.active && event.getName().equals(VanillaHudLayers.CROSSHAIR)) {
             event.setCanceled(true);
         } else if (RadialMenuScreen.shouldHideHud() && BOTTOM_HUD_LAYERS.contains(event.getName())) {
             event.setCanceled(true);

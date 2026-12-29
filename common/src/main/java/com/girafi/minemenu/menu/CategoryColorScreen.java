@@ -83,8 +83,8 @@ public class CategoryColorScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(@Nonnull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(@Nonnull GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
         guiGraphics.centeredText(this.font, this.title, this.width / 2, 15, 0xFFFFFFFF);
         renderSectionHeader(guiGraphics, getSectionY(0), "mine_menu.categoryScreen.background", this.menuColor, Category.getDefaultMenuColor());
         renderSectionHeader(guiGraphics, getSectionY(1), "mine_menu.categoryScreen.selected", this.selectColor, Category.getDefaultSelectColor());

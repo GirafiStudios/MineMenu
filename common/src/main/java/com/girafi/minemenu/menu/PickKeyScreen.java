@@ -61,9 +61,9 @@ public class PickKeyScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(@Nonnull GuiGraphicsExtractor guiGraphics, int x, int y, float partialTicks) {
-        super.extractRenderState(guiGraphics, x, y, partialTicks);
-        this.controlList.extractRenderState(guiGraphics, x, y, partialTicks);
+    public void extractRenderState(@Nonnull GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
+        this.controlList.extractRenderState(guiGraphics);
         guiGraphics.centeredText(this.font, Component.translatable("mine_menu.selectKey").getString(), this.width / 2, 8, -1);
     }
 }

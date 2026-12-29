@@ -63,9 +63,9 @@ public class GuiControlList extends ContainerObjectSelectionList<KeyBindsList.En
         }
 
         @Override
-        public void extractContent(@Nonnull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean isHovering, float partialTick) {
+        public void extractContent(@Nonnull GuiGraphicsExtractor guiGraphics, boolean isHovering) {
             this.categoryName.setPosition(GuiControlList.this.width / 2 - this.categoryName.getWidth() / 2, this.getContentBottom() - 9 - 1);
-            this.categoryName.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+            this.categoryName.extractRenderState(guiGraphics);
         }
 
         @Override
@@ -105,12 +105,12 @@ public class GuiControlList extends ContainerObjectSelectionList<KeyBindsList.En
         }
 
         @Override
-        public void extractContent(@Nonnull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean isHovering, float partialTick) {
+        public void extractContent(@Nonnull GuiGraphicsExtractor guiGraphics, boolean isHovering) {
             int x = GuiControlList.this.scrollBarX() - 10;
             int y = this.getContentY() - 2;
             int k = x - 5 - this.buttonSelect.getWidth();
             this.buttonSelect.setPosition(k, y);
-            this.buttonSelect.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+            this.buttonSelect.extractRenderState(guiGraphics);
             guiGraphics.text(GuiControlList.this.mc.font, this.name, this.getContentX() - this.buttonSelect.getWidth() / 2, this.getContentYMiddle() - 9 / 2, -1);
         }
 

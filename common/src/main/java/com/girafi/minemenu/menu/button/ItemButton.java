@@ -19,10 +19,10 @@ public class ItemButton extends Button {
     }
 
     @Override
-    protected void extractContents(@Nonnull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+    protected void extractContents(@Nonnull GuiGraphicsExtractor guiGraphics) {
         if (this.visible) {
             this.extractDefaultSprite(guiGraphics);
-            this.isHovered = mouseX >= this.getX() && mouseY >= this.getY() && mouseX < this.getX() + this.width && mouseY < this.getY() + this.height;
+            this.isHovered = guiGraphics.mouseX() >= this.getX() && guiGraphics.mouseY() >= this.getY() && guiGraphics.mouseX() < this.getX() + this.width && guiGraphics.mouseY() < this.getY() + this.height;
 
             if (this.icon.isEmpty()) {
                 this.icon = new ItemStack(Blocks.STONE);

@@ -145,7 +145,7 @@ public class KeyEmulator {
         Minecraft mc = Minecraft.getInstance();
         sending = mapping;
         try {
-            mc.keyboardHandler.keyPress(mc.getWindow().handle(), action, new KeyEvent(scanCode, keyCode, modifiers));
+            mc.keyboardHandler.keyPress(mc.getWindow().handle(), action, new KeyEvent(scanCode, keyCode, modifiers, false));
         } finally {
             sending = null;
         }

@@ -110,9 +110,9 @@ public class ControllingPickKeyScreen extends OptionsSubScreen {
     }
 
     @Override
-    public void extractRenderState(@Nonnull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
-        this.search.autoComplete().extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+    public void extractRenderState(@Nonnull GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
+        this.search.autoComplete().extractRenderState(guiGraphics);
     }
 
     public void filterKeys() {

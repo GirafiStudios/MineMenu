@@ -5,13 +5,13 @@ import com.girafi.minemenu.helper.ItemRenderHelper;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.Slot;
@@ -39,11 +39,11 @@ public class PickItemScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(@Nonnull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+    public void extractRenderState(@Nonnull GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
         guiGraphics.centeredText(this.font, Component.translatable("mine_menu.pickItem").getString(), this.width / 2, 8, -1);
         Minecraft mc = this.minecraft;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, AbstractContainerScreen.INVENTORY_LOCATION, guiLeft, guiTop, 0, 0, XSIZE, YSIZE, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, AbstractContainerScreen.INVENTORY_LOCATION, guiLeft, guiTop, 0, 0, XSIZE, YSIZE, 256, 256);
 
         Slot mousedOver = null;
 
@@ -51,7 +51,7 @@ public class PickItemScreen extends Screen {
         if (mc != null && mc.player != null) {
             for (int i1 = 0; i1 < mc.player.inventoryMenu.slots.size(); ++i1) {
                 Slot slot = mc.player.inventoryMenu.slots.get(i1);
-                if (mouseX - guiLeft >= slot.x && mouseX - guiLeft <= slot.x + 16 && mouseY - guiTop >= slot.y && mouseY - guiTop <= slot.y + 16) {
+                if (guiGraphics.mouseX() - guiLeft >= slot.x && guiGraphics.mouseX() - guiLeft <= slot.x + 16 && guiGraphics.mouseY() - guiTop >= slot.y && guiGraphics.mouseY() - guiTop <= slot.y + 16) {
                     mousedOver = slot;
                 } else {
                     this.drawSlot(guiGraphics, slot, false);
@@ -59,7 +59,7 @@ public class PickItemScreen extends Screen {
             }
             if (mousedOver != null && !mousedOver.getItem().isEmpty()) {
                 drawSlot(guiGraphics, mousedOver, true);
-                guiGraphics.tooltip(this.font, List.of(ClientTooltipComponent.create(mousedOver.getItem().getItemName().getVisualOrderText())), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, false);
+                guiGraphics.tooltip(this.font, List.of(ClientTooltipComponent.create(mousedOver.getItem().getItemName().getVisualOrderText())), guiGraphics.mouseX(), guiGraphics.mouseY(), DefaultTooltipPositioner.INSTANCE, null, 0);
             }
         }
     }
@@ -73,7 +73,7 @@ public class PickItemScreen extends Screen {
             Identifier slotNoItemIcon = slot.getNoItemIcon();
 
             if (slotNoItemIcon != null) {
-                guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, slotNoItemIcon, this.guiLeft + x, this.guiTop + y, 0, 16, 16);
+                guiGraphics.blitSprite(GuiPipeline.TEXTURED, slotNoItemIcon, this.guiLeft + x, this.guiTop + y, 0, 16, 16);
             }
         }
 

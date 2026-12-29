@@ -194,13 +194,13 @@ public class PickIconScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(@Nonnull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partial) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partial);
-        this.textSearch.extractRenderState(guiGraphics, mouseX, mouseY, partial);
+    public void extractRenderState(@Nonnull GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
+        this.textSearch.extractRenderState(guiGraphics);
         guiGraphics.centeredText(this.font, Component.translatable("mine_menu.iconScreen.select").getString(), this.width / 2, 8, -1);
 
         clampScroll();
-        drawList(guiGraphics, mouseX, mouseY);
+        drawList(guiGraphics);
     }
 
     private int getCellCenterX(int column) {
@@ -216,7 +216,7 @@ public class PickIconScreen extends Screen {
         return mouseX >= centerX - half && mouseX < centerX + half && mouseY >= centerY - half && mouseY < centerY + half;
     }
 
-    private void drawList(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    private void drawList(GuiGraphicsExtractor guiGraphics) {
         ItemStack highlighted = ItemStack.EMPTY;
         int highlightedX = 0;
         int highlightedY = 0;
@@ -227,7 +227,7 @@ public class PickIconScreen extends Screen {
             int centerX = getCellCenterX(i % MAX_COLUMN);
             int centerY = getCellCenterY((i - first) / MAX_COLUMN);
 
-            if (isInCell(centerX, centerY, mouseX, mouseY)) {
+            if (isInCell(centerX, centerY, guiGraphics.mouseX(), guiGraphics.mouseY())) {
                 highlighted = this.stacks.get(i);
                 highlightedX = centerX / 2;
                 highlightedY = centerY / 2;

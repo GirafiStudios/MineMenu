@@ -1,9 +1,9 @@
 package com.girafi.minemenu;
 
 import com.girafi.minemenu.util.Config;
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import net.fabricmc.api.ModInitializer;
-import net.neoforged.fml.config.ModConfig;
 
 public class MineMenu implements ModInitializer {
 

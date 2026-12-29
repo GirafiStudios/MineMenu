@@ -87,9 +87,9 @@ public class ControllingGuiControlList extends ControllingCustomList {
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean isHovering, float partialTick) {
+        public void extractContent(@Nonnull GuiGraphicsExtractor guiGraphics, boolean isHovering) {
             this.categoryName.setPosition(ControllingGuiControlList.this.width / 2 - this.categoryName.getWidth() / 2, this.getContentBottom() - 9 - 1);
-            this.categoryName.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+            this.categoryName.extractRenderState(guiGraphics);
         }
 
         @Override
@@ -136,12 +136,12 @@ public class ControllingGuiControlList extends ControllingCustomList {
             this.refreshEntry();
         }
         @Override
-        public void extractContent(@Nonnull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean isHovering, float partialTick) {
+        public void extractContent(@Nonnull GuiGraphicsExtractor guiGraphics, boolean isHovering) {
             int x = ControllingGuiControlList.this.scrollBarX() - 10;
             int y = this.getContentY() - 2;
             int k = x - 5 - this.buttonSelect.getWidth();
             this.buttonSelect.setPosition(k, y);
-            this.buttonSelect.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+            this.buttonSelect.extractRenderState(guiGraphics);
             guiGraphics.text(ControllingGuiControlList.this.minecraft.font, this.keyDesc, this.getContentX() - this.buttonSelect.getWidth() / 2, this.getContentYMiddle() - 9 / 2, -1);
 
             if(this.hasCollision) {

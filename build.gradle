@@ -1,7 +1,7 @@
 plugins {
     id 'git-changelog'
-    id 'net.fabricmc.fabric-loom' version '1.19-SNAPSHOT' apply false
-    id 'net.neoforged.moddev' version '2.0.148' apply false
+    id 'net.fabricmc.fabric-loom' version '1.20-SNAPSHOT' apply false
+    id 'net.neoforged.moddev' version '2.0.151' apply false
     id("com.matyrobbrt.mc.registrationutils") version "26.1-0.1.0"
 }
 
@@ -15,30 +15,34 @@ registrationUtils {
 }
 
 ext {
+    splitVersionRange = { String range ->
+        def matcher = range.trim() =~ /\[([\d.]+),\s*([\d.]+)\)/
+        if (!matcher.matches()) throw new GradleException("Expected a '[min, max)' version range, got '${range}'")
+        return matcher[0].drop(1)
+    }
+
+    fabricVersionRange = { String range ->
+        def (minVer, maxVer) = splitVersionRange(range)
+        return ">=${minVer} <${maxVer}-".toString()
+    }
+
+    // All Minecraft releases within the range, looked up in Mojang's version manifest
     parseVersionRange = { String range ->
-        def cleaned = range.trim().substring(1, range.length() - 1)
-        def (minVer, maxVerRaw) = cleaned.split(',')
+        def (minVer, maxVer) = splitVersionRange(range).collect { GradleVersion.version(it) }
 
-        def (maj, min) = maxVerRaw.tokenize('.').collect { it.toInteger() }
-        def maxVer = "${maj}.${min - 1}"
-
-        def expand = { a, b ->
-            def (majA, minA) = a.tokenize('.').collect { it.toInteger() }
-            def (majB, minB) = b.tokenize('.').collect { it.toInteger() }
-
-            def list = []
-            for (m = minA; m <= minB; m++) {
-                list << "${majA}.${m}"
-            }
-            return list
-        }
-
-        def expanded = expand(minVer, maxVer)
+        def manifest = new groovy.json.JsonSlurper().parse(new URI('https://piston-meta.mojang.com/mc/game/version_manifest_v2.json').toURL())
+        def expanded = manifest.versions.findAll { it.type == 'release' }*.id.findAll {
+            def ver = GradleVersion.version(it)
+            ver >= minVer && ver < maxVer
+        }.reverse()
+        if (!expanded) throw new GradleException("No Minecraft releases found in '${range}'")
 
         def returnMap = [
                 list: expanded,   // For Modrinth
                 quoted: expanded  // For CurseForge
         ]
+
+        println "parseVersionRange returning: $returnMap"
         return returnMap
     }
 }

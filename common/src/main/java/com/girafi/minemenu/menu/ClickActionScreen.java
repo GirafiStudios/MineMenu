@@ -143,11 +143,11 @@ public class ClickActionScreen extends Screen {
             modeCommand.active = false;
 
             textCategory.setVisible(false);
-            selectItemButton.visible = false;
+            selectItemButton.setVisible(false);
             textCommand.setVisible(true);
-            commandClipboardButton.visible = true;
-            keybindButton.visible = false;
-            keybindToggleButton.visible = false;
+            commandClipboardButton.setVisible(true);
+            keybindButton.setVisible(false);
+            keybindToggleButton.setVisible(false);
         }));
 
         addRenderableWidget(this.modeKeybinding = new ItemButton(this.width / 2 - 25, this.height - 90, 20, 20, new ItemStack(Blocks.OAK_BUTTON), (screen) -> {
@@ -160,11 +160,11 @@ public class ClickActionScreen extends Screen {
             modeCommand.active = true;
 
             textCategory.setVisible(false);
-            selectItemButton.visible = false;
+            selectItemButton.setVisible(false);
             textCommand.setVisible(false);
-            commandClipboardButton.visible = false;
-            keybindButton.visible = true;
-            keybindToggleButton.visible = true;
+            commandClipboardButton.setVisible(false);
+            keybindButton.setVisible(true);
+            keybindToggleButton.setVisible(true);
         }));
 
         addRenderableWidget(this.modeUseItem = new ItemButton(this.width / 2 + 5, this.height - 90, 20, 20, new ItemStack(Items.DIAMOND_SWORD), (screen) -> {
@@ -177,11 +177,11 @@ public class ClickActionScreen extends Screen {
             modeCommand.active = true;
 
             textCategory.setVisible(false);
-            selectItemButton.visible = true;
+            selectItemButton.setVisible(true);
             textCommand.setVisible(false);
-            commandClipboardButton.visible = false;
-            keybindButton.visible = false;
-            keybindToggleButton.visible = false;
+            commandClipboardButton.setVisible(false);
+            keybindButton.setVisible(false);
+            keybindToggleButton.setVisible(false);
         }));
 
         addRenderableWidget(this.modeCategory = new ItemButton(this.width / 2 + 35, this.height - 90, 20, 20, new ItemStack(Blocks.CHEST), (screen) -> {
@@ -194,11 +194,11 @@ public class ClickActionScreen extends Screen {
             modeCommand.active = true;
 
             textCategory.setVisible(true);
-            selectItemButton.visible = false;
+            selectItemButton.setVisible(false);
             textCommand.setVisible(false);
-            commandClipboardButton.visible = false;
-            keybindButton.visible = false;
-            keybindToggleButton.visible = false;
+            commandClipboardButton.setVisible(false);
+            keybindButton.setVisible(false);
+            keybindToggleButton.setVisible(false);
         }));
 
         this.textCommand = new EditBox(this.font, this.width / 2 - 150, 50, 300, 20, Component.translatable("mine_menu.clickAction_command"));
@@ -217,10 +217,10 @@ public class ClickActionScreen extends Screen {
         this.modeCategory.active = mode != 3;
 
         textCommand.setVisible(mode == 0);
-        commandClipboardButton.visible = mode == 0;
-        keybindButton.visible = mode == 1;
-        keybindToggleButton.visible = mode == 1;
-        selectItemButton.visible = mode == 2;
+        commandClipboardButton.setVisible(mode == 0);
+        keybindButton.setVisible(mode == 1);
+        keybindToggleButton.setVisible(mode == 1);
+        selectItemButton.setVisible(mode == 2);
         textCategory.setVisible(mode == 3);
     }
 
@@ -244,10 +244,14 @@ public class ClickActionScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(@Nonnull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partial) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partial);
-        this.textCommand.extractRenderState(guiGraphics, mouseX, mouseY, partial);
-        this.textCategory.extractRenderState(guiGraphics, mouseX, mouseY, partial);
+    public void extractRenderState(@Nonnull GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
+        this.textCommand.extractRenderState(guiGraphics);
+        this.textCategory.extractRenderState(guiGraphics);
+
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
+
         String header = switch (mode) {
             case 0 -> Component.translatable("mine_menu.enterCommand").getString();
             case 1 -> Component.translatable("mine_menu.selectKey").getString();
@@ -257,13 +261,13 @@ public class ClickActionScreen extends Screen {
         };
         guiGraphics.centeredText(this.font, header, this.width / 2, 8, -1);
         if (mouseX > modeCommand.getX() && mouseX < modeCommand.getX() + modeCommand.getWidth() && mouseY > modeCommand.getY() && mouseY < modeCommand.getY() + modeCommand.getWidth()) {
-            guiGraphics.tooltip(this.font, List.of(ClientTooltipComponent.create(Component.translatable("mine_menu.clickAction_command").getVisualOrderText())), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, false);
+            guiGraphics.tooltip(this.font, List.of(ClientTooltipComponent.create(Component.translatable("mine_menu.clickAction_command").getVisualOrderText())), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, 0);
         } else if (mouseX > modeKeybinding.getX() && mouseX < modeKeybinding.getX() + modeKeybinding.getWidth() && mouseY > modeKeybinding.getY() && mouseY < modeKeybinding.getY() + modeKeybinding.getWidth()) {
-            guiGraphics.tooltip(this.font, List.of(ClientTooltipComponent.create(Component.translatable("mine_menu.clickAction_keybinding").getVisualOrderText())), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, false);
+            guiGraphics.tooltip(this.font, List.of(ClientTooltipComponent.create(Component.translatable("mine_menu.clickAction_keybinding").getVisualOrderText())), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, 0);
         } else if (mouseX > modeUseItem.getX() && mouseX < modeUseItem.getX() + modeUseItem.getWidth() && mouseY > modeUseItem.getY() && mouseY < modeUseItem.getY() + modeUseItem.getWidth()) {
-            guiGraphics.tooltip(this.font, List.of(ClientTooltipComponent.create(Component.translatable("mine_menu.clickAction_useItem").getVisualOrderText())), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, false);
+            guiGraphics.tooltip(this.font, List.of(ClientTooltipComponent.create(Component.translatable("mine_menu.clickAction_useItem").getVisualOrderText())), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, 0);
         } else if (mouseX > modeCategory.getX() && mouseX < modeCategory.getX() + modeCategory.getWidth() && mouseY > modeCategory.getY() && mouseY < modeCategory.getY() + modeCategory.getWidth()) {
-            guiGraphics.tooltip(this.font, List.of(ClientTooltipComponent.create(Component.translatable("mine_menu.clickAction_category").getVisualOrderText())), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, false);
+            guiGraphics.tooltip(this.font, List.of(ClientTooltipComponent.create(Component.translatable("mine_menu.clickAction_category").getVisualOrderText())), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, 0);
         }
     }
 }

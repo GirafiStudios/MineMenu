@@ -12,15 +12,14 @@ import com.girafi.minemenu.util.Config;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -63,9 +62,9 @@ public class RadialMenuScreen extends Screen {
     public static boolean isMouseInCenter() {
         Minecraft mc = Minecraft.getInstance();
         Window window = mc.getWindow();
-        double dx = mc.mouseHandler.xpos() - window.getScreenWidth() * 0.5D;
-        double dy = mc.mouseHandler.ypos() - window.getScreenHeight() * 0.5D;
-        double distance = Math.sqrt(dx * dx + dy * dy) * window.getGuiScaledWidth() / window.getScreenWidth();
+        double dx = mc.mouseHandler.getScaledXPos(window) - window.getGuiScaledWidth() * 0.5D;
+        double dy = mc.mouseHandler.getScaledYPos(window) - window.getGuiScaledHeight() * 0.5D;
+        double distance = Math.sqrt(dx * dx + dy * dy);
         float innerRadius = ((INNER_RADIUS - RadialMenu.animationTimer - 2) / 100F) * (130F);
         double innerEdgeDistance = innerRadius * Math.cos(Math.toRadians(ANGLE_PER_ITEM / 2));
         return distance < innerEdgeDistance * CENTER_EDIT_FRACTION;
@@ -176,16 +175,16 @@ public class RadialMenuScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(@Nonnull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(@Nonnull GuiGraphicsExtractor guiGraphics) {
     }
 
     @Override
-    public void extractRenderState(@Nonnull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(@Nonnull GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
 
         Minecraft mc = Minecraft.getInstance();
         if (mc.level != null && !mc.gui.hud.isHidden() && !mc.isPaused() && RadialMenuScreen.active) {
-            guiGraphics.guiRenderState.addGuiElement(new RadialMenuBackgroundElement(RenderPipelines.GUI, TextureSetup.noTexture(), guiGraphics.pose(), this.width / 2, this.height / 2, null));
+            guiGraphics.guiRenderState.addGuiElement(new RadialMenuBackgroundElement(GuiPipeline.DEFAULT, TextureSetup.noTexture(), guiGraphics.pose(), this.width / 2, this.height / 2, null));
             renderItems(guiGraphics);
             renderText(guiGraphics);
         }
@@ -245,20 +244,20 @@ public class RadialMenuScreen extends Screen {
         // Background
         int color = RadialMenu.getActiveCategory().getMenuColor();
 
-        guiGraphics.fill(RenderPipelines.GUI, (int) (drawX - padding), (int) (drawY - drawHeight + padding), (int) (drawX + drawWidth + padding), (int) (drawY + drawHeight + padding), color);
+        guiGraphics.fill(GuiPipeline.DEFAULT, (int) (drawX - padding), (int) (drawY - drawHeight + padding), (int) (drawX + drawWidth + padding), (int) (drawY + drawHeight + padding), color);
 
         guiGraphics.text(this.font, string, drawX, drawY, 0xFFFFFFFF, false);
     }
 
-    public record RadialMenuBackgroundElement(RenderPipeline pipeline,
-                                        TextureSetup textureSetup,
-                                        Matrix3x2f pose,
-                                        int x,
-                                        int y,
-                                        @Nullable ScreenRectangle scissorArea,
-                                        @Nullable ScreenRectangle bounds) implements GuiElementRenderState {
+    public record RadialMenuBackgroundElement(GuiPipeline pipeline,
+                                              TextureSetup textureSetup,
+                                              Matrix3x2f pose,
+                                              int x,
+                                              int y,
+                                              @Nullable ScreenRectangle scissorArea,
+                                              @Nullable ScreenRectangle bounds) implements GuiElementRenderState {
 
-        public RadialMenuBackgroundElement(RenderPipeline pipeline, TextureSetup textureSetup, Matrix3x2f pose, int x, int y, @Nullable ScreenRectangle bounds) {
+        public RadialMenuBackgroundElement(GuiPipeline pipeline, TextureSetup textureSetup, Matrix3x2f pose, int x, int y, @Nullable ScreenRectangle bounds) {
             this(pipeline, textureSetup, pose, x, y, bounds, getBounds(x, y, pose, bounds));
         }
 

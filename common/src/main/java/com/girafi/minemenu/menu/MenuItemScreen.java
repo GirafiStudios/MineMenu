@@ -40,8 +40,8 @@ public class MenuItemScreen extends Screen {
 
     @Override
     public void tick() {
-        this.buttonConfirm.visible = EditSessionData.clickAction != null;
-        this.buttonDelete.visible = RadialMenu.getActiveArray()[slot] != null;
+        this.buttonConfirm.setVisible(EditSessionData.clickAction != null);
+        this.buttonDelete.setVisible(RadialMenu.getActiveArray()[slot] != null);
     }
 
     @Override
@@ -117,8 +117,8 @@ public class MenuItemScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(@Nonnull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partial) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partial);
+    public void extractRenderState(@Nonnull GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
         guiGraphics.centeredText(this.font, Component.translatable("mine_menu.menuItem.modifying", slot).getString(), this.width / 2, 8, -1);
         guiGraphics.centeredText(this.font, Component.translatable("mine_menu.menuItem.hint").getString(), this.width / 2, 80, -1);
     }
